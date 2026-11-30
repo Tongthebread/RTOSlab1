@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../lab2-skeleton-VM"
+		}
+	],
+	"settings": {
+		"ada.projectFile": "hello.gpr"
+	}
+}
