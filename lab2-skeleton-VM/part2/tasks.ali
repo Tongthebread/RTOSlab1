@@ -1,0 +1,223 @@
+V "GNAT Lib v16"
+P LC ZX
+
+RN
+RV NO_DELAY
+RV NO_ENUMERATION_MAPS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTION_PROPAGATION
+RV NO_EXCEPTIONS
+RV NO_FIXED_POINT
+RV NO_IO
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_PROTECTED_TYPES
+RV NO_RELATIVE_DELAY
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_TASK_HIERARCHY
+RV NO_TASKING
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLICIT_LOOPS
+RV NO_ELABORATION_CODE
+RV MAX_PROTECTED_ENTRIES=1
+RV MAX_TASKS=1+
+RV MAX_ENTRY_QUEUE_LENGTH=1+
+
+U tasks%b		tasks.adb		a08b9048 OO PF PK
+W ada%s			ada.ads			ada.ali
+Z ada.calendar.delays%s	a-caldel.adb		a-caldel.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W ada.real_time%s	a-reatim.adb		a-reatim.ali
+Z ada.real_time.delays%s  a-retide.adb		a-retide.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W system%s		system.ads		system.ali
+Z system.concat_4%s	s-conca4.adb		s-conca4.ali
+Z system.finalization_primitives%s  s-finpri.adb  s-finpri.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+Z system.parameters%s	s-parame.adb		s-parame.ali
+Z system.soft_links%s	s-soflin.adb		s-soflin.ali
+Z system.task_info%s	s-tasinf.adb		s-tasinf.ali
+Z system.tasking%s	s-taskin.adb		s-taskin.ali
+Z system.tasking.protected_objects%s  s-taprob.adb  s-taprob.ali
+Z system.tasking.protected_objects.entries%s  s-tpoben.adb  s-tpoben.ali
+Z system.tasking.protected_objects.operations%s  s-tpobop.adb  s-tpobop.ali
+Z system.tasking.stages%s  s-tassta.adb		s-tassta.ali
+W webots_api%s		webots_api.adb		webots_api.ali
+
+U tasks%s		tasks.ads		c8d0a2bc EE NE OO PK
+
+D ada.ads		20260821225559 76789da1 ada%s
+D a-calend.ads		20260821225559 bf7f3cc9 ada.calendar%s
+D a-caldel.ads		20260821225559 9f20b83d ada.calendar.delays%s
+D a-except.ads		20260821225559 8699d7ff ada.exceptions%s
+D a-finali.ads		20260821225559 099c16e4 ada.finalization%s
+D a-ioexce.ads		20260821225559 40018c65 ada.io_exceptions%s
+D a-reatim.ads		20260821225559 d11673fd ada.real_time%s
+D a-retide.ads		20260821225559 081cdaa4 ada.real_time.delays%s
+D a-stream.ads		20260821225559 cb01a8f8 ada.streams%s
+D a-string.ads		20260821225559 90ac6797 ada.strings%s
+D a-sttebu.ads		20260821225559 f1ad67a2 ada.strings.text_buffers%s
+D a-stuten.ads		20260821225559 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		20260821225559 2dbf449c ada.tags%s
+D a-textio.ads		20260821225559 34ef47de ada.text_io%s
+D a-unccon.ads		20260821225559 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20260821225559 9111f9c1 interfaces%s
+D i-c.ads		20260821225559 dbdd3be7 interfaces.c%s
+D i-cstrea.ads		20260821225559 ffd01b9d interfaces.c_streams%s
+D system.ads		20260821225559 8a611ac3 system%s
+D s-atacco.ads		20260821225559 5868e3ba system.address_to_access_conversions%s
+D s-c_time.ads		20260821225559 e502d0c0 system.c_time%s
+D s-conca4.ads		20260821225559 33f85f3e system.concat_4%s
+D s-crtl.ads		20260821225559 823b6536 system.crtl%s
+D s-exctab.ads		20260821225559 91bef6ef system.exception_table%s
+D s-ficobl.ads		20260821225559 dc5161d4 system.file_control_block%s
+D s-finpri.ads		20260821225559 5970d55a system.finalization_primitives%s
+D s-finroo.ads		20260821225559 0a7c3ed4 system.finalization_root%s
+D s-imagei.ads		20260821225559 11a376a2 system.image_i%s
+D s-imgint.ads		20260821225559 86836590 system.img_int%s
+D s-multip.ads		20260821225559 38ac9f73 system.multiprocessors%s
+D s-oscons.ads		20261027165204 42ad9981 system.os_constants%s
+D s-osinte.ads		20260821225559 6d01fcda system.os_interface%s
+D s-oslock.ads		20260821225559 bcc789d2 system.os_locks%s
+D s-parame.ads		20260821225559 a1aeab5c system.parameters%s
+D s-putima.ads		20260821225559 1b989439 system.put_images%s
+D s-secsta.ads		20260821225559 578279f5 system.secondary_stack%s
+D s-soflin.ads		20260821225559 5d88fdea system.soft_links%s
+D s-stache.ads		20260821225559 0b81c1fe system.stack_checking%s
+D s-stausa.ads		20260821225559 f470ae2d system.stack_usage%s
+D s-stalib.ads		20260821225559 1c9580f6 system.standard_library%s
+D s-stoele.ads		20260821225559 ccded4e8 system.storage_elements%s
+D s-tasinf.ads		20260821225559 801abd01 system.task_info%s
+D s-taspri.ads		20260821225559 4fd5ef41 system.task_primitives%s
+D s-taprop.ads		20260821225559 6a572f54 system.task_primitives.operations%s
+D s-taskin.ads		20260821225559 e3b5765b system.tasking%s
+D s-taprob.ads		20260821225559 acd6094d system.tasking.protected_objects%s
+D s-tpoben.ads		20260821225559 60ad3dae system.tasking.protected_objects.entries%s
+D s-tpobop.ads		20260821225559 5f548bb3 system.tasking.protected_objects.operations%s
+D s-tassta.ads		20260821225559 cca55c94 system.tasking.stages%s
+D s-traent.ads		20260821225559 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		20260821225559 fa2a7f59 system.unsigned_types%s
+D s-wchcon.ads		20260821225559 d9032363 system.wch_con%s
+D tasks.ads		20261130202156 c8d0a2bc tasks%s
+D tasks.adb		20261130202156 e84c0f89 tasks%b
+D webots_api.ads	20261130155140 ef8f139d webots_api%s
+G a e
+G c Z s b [background tasks 3 14 none]
+G c Z b b [Tkey_stateBIP tasks 23 4 none]
+G c Z b b [wait tasks__event 44 13 none]
+G c Z b b [signal tasks__event 45 17 none]
+G c Z b b [event__signalN tasks 45 7 none]
+G c Z b b [event__signalP tasks 45 7 none]
+G c Z b b [Tevent_listBIP tasks 34 4 none]
+G c Z b b [event_batchIP tasks 35 9 none]
+G c Z b b [eventTVDI tasks 42 4 none]
+G c Z b b [eventTVDF tasks 42 4 none]
+G c Z b b [eventTVIP tasks 42 4 none]
+G c Z b b [P71bIP tasks 44 7 none]
+G r c none [background tasks 3 14 none] [simulation_stopped webots_api 14 12 none]
+G r c none [background tasks 3 14 none] [read_light_sensor webots_api 12 12 none]
+G r c none [background tasks 3 14 none] [simulation_time webots_api 16 12 none]
+G r c none [background tasks 3 14 none] [button_pressed webots_api 15 12 none]
+G r c none [background tasks 3 14 none] [set_motor_speed webots_api 11 13 none]
+X 1 ada.ads
+18K9*Ada 22e8 54|3r6 3r25 4r6 4r25
+X 7 a-reatim.ads
+46K13*Real_Time 193e18 54|3w10 3r29
+57O9*Time<duration> 54|110r37
+62O9*Time_Span<duration> 54|11r36
+69V13*Clock{57O9} 54|110s45
+73V14*"+"{57O9} 54|110s51
+127V13*Milliseconds{62O9} 54|11s49
+X 14 a-textio.ads
+58K13*Text_IO 785e16 54|4w10 4r29
+565U14*Put_Line 54|152s16 154s13
+X 19 system.ads
+37K9*System 173e11 54|5w6 9r35 9r54 10r36 10r55
+124I12*Any_Priority{integer}
+125I12*Priority{124I12} 54|9r42 9r61 10r43 10r62
+X 39 s-stausa.ads
+206U14*Initialize 207i<c,__gnat_stack_usage_initialize>22
+265U14*Output_Results 269i<c,__gnat_stack_usage_output_results>22
+X 53 tasks.ads
+1K9*Tasks 4l5 4e10 54|8b14 211l5 211t10
+3U14*Background 54|68b14 210l8 210t18
+X 54 tasks.adb
+9i4 Dispatcher_Priority{19|125I12} 70r27
+10i4 Motor_Priority{19|125I12} 43r24 74r27
+11o4 Poll_Period{7|62O9} 110r53
+13N4 Ground_Sampling_Ms 112r36
+15N4 Black_Line_Threshold 113r53
+16N4 Drive_Speed 193r23 193r36 195r24 195r38 197r24 197r37 199r23 199r37
+18E9 EventID 21e60 26r54 34r50 83r30 152r26 162r33
+19n7 UpPressed{18E9} 27r31 165r27 166r49
+19n18 UpReleased{18E9} 27r54 165r39
+19n30 DownPressed{18E9} 28r31 167r27 168r51
+19n43 DownReleased{18E9} 28r54 167r41
+20n7 LeftPressed{18E9} 29r31 169r27 170r51
+20n20 LeftReleased{18E9} 29r54 169r41
+20n34 RightPressed{18E9} 30r31 171r27 172r52
+20n48 RightReleased{18E9} 30r54 171r42
+21n7 BlackLineDetected{18E9} 116r40 173r27
+21n26 BlackLineCleared{18E9} 116r63 175r27
+21n44 SimulationEnded{18E9} 36r40 104r21 177r27
+23A9 Key_State(boolean)<55|10E8> 24r23 79r29 142r20 192r26 194r26 196r26
+. 198r26
+24a4 No_Keys{23A9} 79r42 142r33 186r26
+26a4 Key_Event(18E9) 125r30
+33N4 Max_Events 34r35 37r34
+34A9 Event_List(18E9)<integer> 36r15
+35R9 Event_Batch 38e14 44r33 45r38 47r19 52r33 58r38 81r29 141r20
+36a7*IDs{34A9} 86m21 152r49 162r52
+37i7*Count{integer} 85m21 85r38 86r34 101m21 131r27 151r39 160r39
+42w14 Event 51b19 66l8 66t13 94r16 159r13
+44Y13 Wait 44<19 52b13 56l11 56t15 159s19
+44r19 Changes{35R9} 54m10
+45U17 Signal 45>25 45<51 58b17 65l11 65t17 94s22
+45r25 Changes{35R9} 58b25 62r24
+45b51 Accepted{boolean} 58b51 60m10 61r13
+47r7 Pending{35R9} 54r21 62r13
+48b7 Signalled{boolean} 52r51 55r10 60r26 63r13
+52r19 Changes{35R9}
+69t12 EventDispatcherTask 78b17 137l11 137t30
+73t12 MotorControlTask 140b17 206l11 206t27
+79a10 Previous_Keys{23A9} 124r33 126m25
+80b10 Previous_On_Line{boolean} 115r30 117m19
+81r10 Changes{35R9} 85m13 85r30 86m13 86r26 94r30 101m13 131r19
+83U20 Add 83b20 83>25 87l14 87t17 104s16 116s19 125s25
+83e25 ID{18E9} 86r44
+89U20 Send_Changes 89b20 98l14 98t26 105s16 132s19
+90b13 Accepted{boolean} 94m39 95r26
+110o16 Next_Poll{7|57O9} 134r28
+111b16 On_Line{boolean} 115r19 116r27 117r39
+120e20 Key{55|10E8} 122r65 124r48 125r41 126r40
+122b22 Held{boolean} 124r25 125r46 126r48
+141r10 Changes{35R9} 151r31 152r41 159m25 160r31 162r44
+142a10 Held{23A9} 166m25 168m25 170m25 172m25 186r19 192r19 194r19 196r19
+. 198r19
+143b10 On_Line{boolean} 174m25 176m25 184r16
+144b10 Armed{boolean} 185m16 187m16 190r33
+145b10 Done{boolean} 178m25 190r16 204r23
+147U20 Drive 147b20 147>27 147>39 156l14 156t19 191s16 193s16 195s16 197s16
+. 199s16 201s16
+147i27 Left_Speed{integer} 149r41 154r50
+147i39 Right_Speed{integer} 150r42 155r47
+151i17 Index{integer} 152r54
+160i17 Index{integer} 162r57
+162e19 ID{18E9} 164r24 166r44 168r46 170r46 172r47
+X 55 webots_api.ads
+1K9*Webots_API 54|6w6 6r25 55|18e15
+8n20*LeftMotor{8E8} 54|149r30
+8n31*RightMotor{8E8} 54|150r30
+9n31*LS2{9E8} 54|113r45
+10E8*ButtonID 54|23r29 26r32 120r27 55|10e67
+10n21*UpButton{10E8} 54|27r7 166r31 192r37
+10n31*DownButton{10E8} 54|28r7 168r31 194r37
+10n43*LeftButton{10E8} 54|29r7 170r31 196r37
+10n55*RightButton{10E8} 54|30r7 172r31 198r37
+11U13*set_motor_speed 54|149s13 150s13
+12V12*read_light_sensor{integer} 54|113s26
+14V12*simulation_stopped{boolean} 54|103s16
+15V12*button_pressed{boolean} 54|122s49
+16V12*simulation_time{integer} 54|112s18
+

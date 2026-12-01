@@ -1,0 +1,247 @@
+V "GNAT Lib v16"
+P SS ZX
+
+RN
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTION_PROPAGATION
+RV NO_EXCEPTIONS
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_NESTED_FINALIZATION
+RV NO_PROTECTED_TYPES
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_STREAMS
+RV NO_TASKING
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLICIT_LOOPS
+RV NO_ELABORATION_CODE
+RV NO_OBSOLESCENT_FEATURES
+RV MAX_TASK_ENTRIES=2
+RV MAX_TASKS=1
+RV MAX_ENTRY_QUEUE_LENGTH=1+
+
+U webots_api%b		webots_api.adb		bd4640f1 OO PK IL
+W ada%s			ada.ads			ada.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W ada.streams%s		a-stream.adb		a-stream.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W gnat%s		gnat.ads		gnat.ali
+W gnat.sockets%s	g-socket.adb		g-socket.ali
+W interfaces%s		interfac.ads		interfac.ali
+Z system%s		system.ads		system.ali
+Z system.exception_table%s  s-exctab.adb	s-exctab.ali
+Z system.finalization_primitives%s  s-finpri.adb  s-finpri.ali
+Z system.soft_links%s	s-soflin.adb		s-soflin.ali
+Z system.standard_library%s  s-stalib.adb	s-stalib.ali
+Z system.stream_attributes%s  s-stratt.adb	s-stratt.ali
+Z system.tasking%s	s-taskin.adb		s-taskin.ali
+Z system.tasking.protected_objects%s  s-taprob.adb  s-taprob.ali
+Z system.tasking.rendezvous%s  s-tasren.adb	s-tasren.ali
+Z system.tasking.stages%s  s-tassta.adb		s-tassta.ali
+
+U webots_api%s		webots_api.ads		ef8f139d EE OO PK IL
+Z ada.real_time%s	a-reatim.adb		a-reatim.ali
+Z system%s		system.ads		system.ali
+Z system.parameters%s	s-parame.adb		s-parame.ali
+Z system.soft_links%s	s-soflin.adb		s-soflin.ali
+Z system.task_info%s	s-tasinf.adb		s-tasinf.ali
+Z system.tasking%s	s-taskin.adb		s-taskin.ali
+Z system.tasking.stages%s  s-tassta.adb		s-tassta.ali
+
+D ada.ads		20260821225559 76789da1 ada%s
+D a-charac.ads		20260821225559 2d3ec45b ada.characters%s
+D a-chlat1.ads		20260821225559 e0d72e76 ada.characters.latin_1%s
+D a-except.ads		20260821225559 8699d7ff ada.exceptions%s
+D a-finali.ads		20260821225559 099c16e4 ada.finalization%s
+D a-reatim.ads		20260821225559 d11673fd ada.real_time%s
+D a-stream.ads		20260821225559 cb01a8f8 ada.streams%s
+D a-string.ads		20260821225559 90ac6797 ada.strings%s
+D a-strmap.ads		20260821225559 f7e6ca10 ada.strings.maps%s
+D a-strsea.ads		20260821225559 18c3c634 ada.strings.search%s
+D a-sttebu.ads		20260821225559 f1ad67a2 ada.strings.text_buffers%s
+D a-strunb.ads		20260821225559 8d6ccba7 ada.strings.unbounded%s
+D a-stuten.ads		20260821225559 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		20260821225559 2dbf449c ada.tags%s
+D a-unccon.ads		20260821225559 0e9b276f ada.unchecked_conversion%s
+D a-uncdea.ads		20260821225559 c3a8ac65 ada.unchecked_deallocation%s
+D gnat.ads		20260821225559 b5988c27 gnat%s
+D g-socket.ads		20260821225559 a4cab028 gnat.sockets%s
+D interfac.ads		20260821225559 9111f9c1 interfaces%s
+D i-c.ads		20260821225559 dbdd3be7 interfaces.c%s
+D system.ads		20260821225559 8a611ac3 system%s
+D s-atacco.ads		20260821225559 5868e3ba system.address_to_access_conversions%s
+D s-atocou.ads		20260821225559 dc18efc3 system.atomic_counters%s
+D s-c_time.ads		20260821225559 e502d0c0 system.c_time%s
+D s-exctab.ads		20260821225559 91bef6ef system.exception_table%s
+D s-finpri.ads		20260821225559 5970d55a system.finalization_primitives%s
+D s-finroo.ads		20260821225559 0a7c3ed4 system.finalization_root%s
+D s-memory.ads		20260821225559 18949c1a system.memory%s
+D s-multip.ads		20260821225559 38ac9f73 system.multiprocessors%s
+D s-oscons.ads		20261027165204 42ad9981 system.os_constants%s
+D s-osinte.ads		20260821225559 6d01fcda system.os_interface%s
+D s-oslock.ads		20260821225559 bcc789d2 system.os_locks%s
+D s-parame.ads		20260821225559 a1aeab5c system.parameters%s
+D s-pooglo.ads		20260821225559 91708d21 system.pool_global%s
+D s-putima.ads		20260821225559 1b989439 system.put_images%s
+D s-retsta.ads		20260821225559 0f6b06cb system.return_stack%s
+D s-secsta.ads		20260821225559 578279f5 system.secondary_stack%s
+D s-soflin.ads		20260821225559 5d88fdea system.soft_links%s
+D s-stache.ads		20260821225559 0b81c1fe system.stack_checking%s
+D s-stausa.ads		20260821225559 f470ae2d system.stack_usage%s
+D s-stalib.ads		20260821225559 1c9580f6 system.standard_library%s
+D s-stalib.adb		20260821225559 eb464a47 system.standard_library%b
+D s-stoele.ads		20260821225559 ccded4e8 system.storage_elements%s
+D s-stopoo.ads		20260821225559 45459446 system.storage_pools%s
+D s-stratt.ads		20260821225559 80b8dafb system.stream_attributes%s
+D s-tasinf.ads		20260821225559 801abd01 system.task_info%s
+D s-taspri.ads		20260821225559 4fd5ef41 system.task_primitives%s
+D s-taprop.ads		20260821225559 6a572f54 system.task_primitives.operations%s
+D s-taskin.ads		20260821225559 e3b5765b system.tasking%s
+D s-taprob.ads		20260821225559 acd6094d system.tasking.protected_objects%s
+D s-tpoben.ads		20260821225559 60ad3dae system.tasking.protected_objects.entries%s
+D s-tasren.ads		20260821225559 a67a9949 system.tasking.rendezvous%s
+D s-tassta.ads		20260821225559 cca55c94 system.tasking.stages%s
+D s-traent.ads		20260821225559 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		20260821225559 fa2a7f59 system.unsigned_types%s
+D webots_api.ads	20261130155140 ef8f139d webots_api%s
+D webots_api.adb	20261130155140 ac13b27d webots_api%b
+G a e
+G c Z s b [webotssyncTK webots_api 3 8 none]
+G c Z s b [start webots_api__webotssync 4 11 none]
+G c Z s b [sync webots_api__webotssync 5 11 none]
+G c Z s s [webotssyncTKVIP webots_api 3 3 none]
+G c Z s b [set_motor_speed webots_api 11 13 none]
+G c Z s b [read_light_sensor webots_api 12 12 none]
+G c Z s b [read_distance_sensor webots_api 13 12 none]
+G c Z s b [simulation_stopped webots_api 14 12 none]
+G c Z s b [button_pressed webots_api 15 12 none]
+G c Z s b [simulation_time webots_api 16 12 none]
+G c Z b b [set_motor_speed webots_api__obj 26 15 none]
+G c Z b b [get_light_sensor webots_api__obj 27 14 none]
+G c Z b b [get_distance_sensor webots_api__obj 28 14 none]
+G c Z b b [get_simulation_stopped webots_api__obj 29 14 none]
+G c Z b b [get_button_pressed webots_api__obj 30 14 none]
+G c Z b b [get_simulation_time webots_api__obj 31 14 none]
+G c Z b b [get_sent_package webots_api__obj 33 14 none]
+G c Z b b [set_recv_package webots_api__obj 34 15 none]
+G c Z b b [obj__set_motor_speedN webots_api 26 5 none]
+G c Z b b [obj__set_motor_speedP webots_api 26 5 none]
+G c Z b b [obj__get_light_sensorN webots_api 27 5 none]
+G c Z b b [obj__get_light_sensorP webots_api 27 5 none]
+G c Z b b [obj__get_distance_sensorN webots_api 28 5 none]
+G c Z b b [obj__get_distance_sensorP webots_api 28 5 none]
+G c Z b b [obj__get_simulation_stoppedN webots_api 29 5 none]
+G c Z b b [obj__get_simulation_stoppedP webots_api 29 5 none]
+G c Z b b [obj__get_button_pressedN webots_api 30 5 none]
+G c Z b b [obj__get_button_pressedP webots_api 30 5 none]
+G c Z b b [obj__get_simulation_timeN webots_api 31 5 none]
+G c Z b b [obj__get_simulation_timeP webots_api 31 5 none]
+G c Z b b [obj__get_sent_packageN webots_api 33 5 none]
+G c Z b b [obj__get_sent_packageP webots_api 33 5 none]
+G c Z b b [obj__set_recv_packageN webots_api 34 5 none]
+G c Z b b [obj__set_recv_packageP webots_api 34 5 none]
+G c Z b b [data_fieldIP webots_api 11 8 none]
+G c Z b b [exchange_packageIP webots_api 12 8 none]
+G c Z b b [objTVIP webots_api 25 3 none]
+X 1 ada.ads
+18K9*Ada 22e8 57|1r6 1r24
+X 7 a-stream.ads
+36K13*Streams 90e16 57|1w10 1r28
+X 17 gnat.ads
+40K9*GNAT 63e9 57|2r6 2r24 100r7
+X 18 g-socket.ads
+56K14*Sockets 1605e17 57|2w11 2r29 100r12
+380U14*Initialize 57|100s20
+413I9*Socket_Type<integer> 57|93r15
+496I9*Port_Type<integer>
+594R9*Sock_Addr_Type 604e14 57|94r15
+599r13*Addr{521R9} 57|102m15
+600i13*Port{496I9} 57|103m15
+628V13*Inet_Addr{521R9} 57|102s23
+1125U14*Create_Socket 57|101s7
+1173U14*Close_Socket 57|116s9
+1176U14*Connect_Socket 57|105s7
+1340P9*Stream_Access(7|39R9) 57|95r15
+1343V13*Stream{1340P9} 57|106s18
+X 19 interfac.ads
+47K9*Interfaces 247e15 57|3w6 3r25
+65I9*Integer_32<integer> 57|11r51 43r52 44r52
+81M9*Unsigned_8 57|13r28 14r28 15r28 16r28 17r28 18r28 19r28 20r28
+92M9*Unsigned_32 57|21r28
+X 21 system.ads
+67M9*Address
+X 28 s-memory.ads
+51V13*Alloc{21|67M9} 101i<c,__gnat_malloc>22
+66U14*Free 102i<c,__gnat_free>22
+74V13*Realloc{21|67M9} 103i<c,__gnat_realloc>22
+X 40 s-stausa.ads
+206U14*Initialize 207i<c,__gnat_stack_usage_initialize>22
+265U14*Output_Results 269i<c,__gnat_stack_usage_output_results>22
+X 42 s-stalib.adb
+87U14 Break_Start 88i<c,__gnat_break_start>22
+X 56 webots_api.ads
+1K9*Webots_API 18l5 18e15 57|7b14 150l5 150t15
+3t8*WebotsSync 57|92b13 120l7 120t17
+4Y11 start 57|99b12 107l9 107t14
+5Y11 sync 57|109b14 114l11 114t15
+8E8*MotorID 8e42 11r34 57|26r37 41r37 122r34
+8n20*LeftMotor{8E8} 57|43r14
+8n31*RightMotor{8E8} 57|44r14
+9E8*LightSensorID 9e40 12r35 57|27r37 49r38 126r36
+9n26*LS1{9E8} 57|51r14
+9n31*LS2{9E8} 57|52r14
+9n36*LS3{9E8} 57|53r14
+10E8*ButtonID 10e67 15r32 57|30r39 66r39 140r33
+10n21*UpButton{10E8} 57|68r14
+10n31*DownButton{10E8} 57|69r14
+10n43*LeftButton{10E8} 57|70r14
+10n55*RightButton{10E8} 57|71r14
+11U13*set_motor_speed 11>29 11>43 57|122b13 124l7 124t22
+11e29 id{8E8} 57|122b29 123r25
+11i43 value{integer} 57|122b43 123r29
+12V12*read_light_sensor{integer} 12>30 57|126b12 128l7 128t24
+12e30 id{9E8} 57|126b31 127r33
+13V12*read_distance_sensor{integer} 57|130b12 132l7 132t27
+14V12*simulation_stopped{boolean} 57|115s10 135b12 137l7 137t25
+15V12*button_pressed{boolean} 15>27 57|140b12 142l7 142t21
+15e27 id{10E8} 57|140b28 141r35
+16V12*simulation_time{integer} 57|144b12 146l7 146t22
+X 57 webots_api.adb
+9X3 Webots_API_Exception 45r30 54r30 72r30
+11A8 Data_Field(19|65I9)<integer> 22r28
+12R8 Exchange_Package 23e13 33r38 34r37 36r20 37r20 80r37 84r38 96r17 97r17
+. 111r9 112r9
+13m5*size{19|81M9}
+14m5*header{19|81M9}
+15m5*simulation_stopped{19|81M9} 63r27
+16m5*unused{19|81M9}
+17m5*up_button_pressed{19|81M9} 68r46
+18m5*down_button_pressed{19|81M9} 69r48
+19m5*left_button_pressed{19|81M9} 70r48
+20m5*right_button_pressed{19|81M9} 71r49
+21m5*simulation_time{19|92M9} 77r35
+22a5*data{11A8} 43m41 44m41 51r49 52r49 53r49 59r35
+25w13 Obj 40b18 88l7 88t10 110r22 113r9 123r5 127r12 131r12 136r12 141r12
+. 145r12
+26U15 set_motor_speed 26>32 26>46 41b15 47l9 47t24 123s9
+26e32 id{56|8E8} 41b32 42r12
+26i46 value{integer} 41b46 43r63 44r63
+27V14 get_light_sensor{integer} 27>32 49b14 56l9 56t25 127s16
+27e32 id{56|9E8} 49b33 50r12
+28V14 get_distance_sensor{integer} 58b14 60l9 60t28 131s16
+29V14 get_simulation_stopped{boolean} 62b14 64l9 64t31 136s16
+30V14 get_button_pressed{boolean} 30>34 66b14 74l9 74t27 141s16
+30e34 id{56|10E8} 66b34 67r12
+31V14 get_simulation_time{integer} 76b14 78l9 78t28 145s16
+33V14 get_sent_package{12R8} 84b14 86l9 86t25 110s26
+34U15 set_recv_package 34>33 80b15 82l9 82t25 113s13
+34r33 p{12R8} 80b33 81r23
+36r5 sent_package{12R8} 43r28 44r28 85r14
+37r5 recv_package{12R8} 51r36 52r36 53r36 59r22 63r14 68r33 69r35 70r35 71r36
+. 77r22 81r7
+93i5 Client{18|413I9} 101m22 105r23 106r26 116r23
+94r5 Address{18|594R9} 102m7 103m7 105r31
+95p5 Channel{18|1340P9} 106m7 111r32 112r31
+96r5 tx_buffer{12R8} 110m9 111r41
+97r5 rx_buffer{12R8} 112m41 112r41 113r30
+
