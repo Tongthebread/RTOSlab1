@@ -17,11 +17,13 @@ package body Tasks is
   begin
     -- Wait for the first simulator frame before printing sensor readings.
     accept Start;
+    -- Matching positive wheel speeds make the e-puck drive straight.
     set_motor_speed (LeftMotor, 300);
     set_motor_speed (RightMotor, 300);
     Next_Time := Clock;
 
     while not simulation_stopped loop
+      -- LS2 faces the ground at the center front of the e-puck.
       Put_Line ("LS2:" & Integer'Image (read_light_sensor (LS2)));
 
       -- Schedule from the previous release to keep a 100 ms period.
