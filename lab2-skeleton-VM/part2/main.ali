@@ -67,14 +67,14 @@ D s-tasren.ads		20260821225559 a67a9949 system.tasking.rendezvous%s
 D s-tassta.ads		20260821225559 cca55c94 system.tasking.stages%s
 D s-traent.ads		20260821225559 c81cbf8c system.traceback_entries%s
 D s-unstyp.ads		20260821225559 fa2a7f59 system.unsigned_types%s
-D tasks.ads		20261130202156 c8d0a2bc tasks%s
+D tasks.ads		20261201161552 c8d0a2bc tasks%s
 D webots_api.ads	20261130155140 ef8f139d webots_api%s
 G a e
 G c Z b b [main standard 7 11 none]
 G r r none [main standard 7 11 none] [start webots_api__webotssync 4 11 none]
 G r r none [main standard 7 11 none] [sync webots_api__webotssync 5 11 none]
 G r c none [main standard 7 11 none] [simulation_stopped webots_api 14 12 none]
-G r c none [main standard 7 11 none] [background tasks 3 14 none]
+G r c none [main standard 7 11 none] [background tasks 6 14 none]
 X 1 ada.ads
 18K9*Ada 22e8 14|3r6 3r26
 X 4 a-reatim.ads
@@ -98,8 +98,8 @@ X 29 s-stausa.ads
 206U14*Initialize 207i<c,__gnat_stack_usage_initialize>22
 265U14*Output_Results 269i<c,__gnat_stack_usage_output_results>22
 X 42 tasks.ads
-1K9*Tasks 14|1w6 34r3 42|4e10
-3U14*Background 14|34s9
+3K9*Tasks 14|1w6 34r3 42|7e10
+6U14*Background 14|34s9
 X 43 webots_api.ads
 1K9*Webots_API 14|5w6 5r26 43|18e15
 3t8*WebotsSync 14|20r5 21r5 25r7
