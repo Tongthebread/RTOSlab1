@@ -1,0 +1,27 @@
+! Part 1.7 - response times for the original task set. All times are in ms.
+! FpsCalc uses smaller numbers for higher priorities.
+system Part17 {
+  declarations {
+    tasks tau1, tau2, tau3;
+    indexed C, T, D, R, Slack;
+    priority P;
+    scalar U;
+    scalar JobsTau1, JobsTau2, WaitTau1, WaitTau2;
+  }
+  initialise {
+    C[tau1] = 2;  T[tau1] = 10; D[tau1] = 10; P[tau1] = 1;
+    C[tau2] = 4;  T[tau2] = 15; D[tau2] = 15; P[tau2] = 2;
+    C[tau3] = 10; T[tau3] = 35; D[tau3] = 35; P[tau3] = 3;
+  }
+  formulas {
+    U = C[tau1]/T[tau1] + C[tau2]/T[tau2] + C[tau3]/T[tau3];
+    R[i] = C[i] + sigma(hp, ceiling(R[i]/T[j]) * C[j]);
+    Slack[i] = D[i] - R[i];
+
+    ! Higher-priority interference during tau3's response.
+    JobsTau1 = ceiling(R[tau3] / T[tau1]);
+    JobsTau2 = ceiling(R[tau3] / T[tau2]);
+    WaitTau1 = JobsTau1 * C[tau1];
+    WaitTau2 = JobsTau2 * C[tau2];
+  }
+}
