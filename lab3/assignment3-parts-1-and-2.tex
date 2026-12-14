@@ -1,0 +1,426 @@
+\section{Rate monotonic scheduling}
+
+\subsection{Priority order}
+
+Rate monotonic (RM) gives shorter periods higher priority. The periods are
+\(10\,\mathrm{ms}\), \(15\,\mathrm{ms}\), and \(35\,\mathrm{ms}\), so the order from highest to lowest
+is \(\tau_1 \succ \tau_2 \succ \tau_3\). FpsCalc uses priorities 1, 2, and 3.
+
+\subsection{Original task set}
+
+All tasks meet their deadlines. The processor utilization is
+\(U=2/10+4/15+10/35\approx 0.752381\) (\(75.24\%\)), below the
+three-task RM bound \(3(2^{1/3}-1)\approx 0.779763\) (\(77.98\%\)).
+The first jobs finish at \(2\,\mathrm{ms}\), \(6\,\mathrm{ms}\), and \(24\,\mathrm{ms}\), before their
+deadlines at \(10\,\mathrm{ms}\), \(15\,\mathrm{ms}\), and \(35\,\mathrm{ms}\).
+
+\begin{center}
+  \small
+  \setlength{\unitlength}{0.0068\linewidth}
+  \begin{picture}(140,38)
+    \put(10,6){\line(1,0){116}}
+    \put(132,2){\makebox(0,0)[l]{ms}}
+    \put(10,6){\line(0,-1){1.5}}
+    \put(10,2){\makebox(0,0){0}}
+    \put(25.26,6){\line(0,-1){1.5}}
+    \put(25.26,2){\makebox(0,0){5}}
+    \put(40.53,6){\line(0,-1){1.5}}
+    \put(40.53,2){\makebox(0,0){10}}
+    \put(55.79,6){\line(0,-1){1.5}}
+    \put(55.79,2){\makebox(0,0){15}}
+    \put(71.05,6){\line(0,-1){1.5}}
+    \put(71.05,2){\makebox(0,0){20}}
+    \put(86.32,6){\line(0,-1){1.5}}
+    \put(86.32,2){\makebox(0,0){25}}
+    \put(101.58,6){\line(0,-1){1.5}}
+    \put(101.58,2){\makebox(0,0){30}}
+    \put(116.84,6){\line(0,-1){1.5}}
+    \put(116.84,2){\makebox(0,0){35}}
+    \multiput(116.84,7)(0,2.6){10}{\line(0,1){1.2}}
+    \put(116.84,35){\makebox(0,0){First \(\tau_3\) deadline}}
+    \put(6,28){\makebox(0,0)[r]{\(\tau_1\)}}
+    \put(10,27.35){\rule{6.01\unitlength}{1.3\unitlength}}
+    \put(40.53,27.35){\rule{6.01\unitlength}{1.3\unitlength}}
+    \put(71.05,27.35){\rule{6.01\unitlength}{1.3\unitlength}}
+    \put(101.58,27.35){\rule{6.01\unitlength}{1.3\unitlength}}
+    \put(10,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(40.53,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(71.05,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(101.58,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(16.11,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(46.63,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(77.16,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(107.68,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(6,19){\makebox(0,0)[r]{\(\tau_2\)}}
+    \put(16.11,18.35){\rule{12.11\unitlength}{1.3\unitlength}}
+    \put(55.79,18.35){\rule{12.11\unitlength}{1.3\unitlength}}
+    \put(107.68,18.35){\rule{12.11\unitlength}{1.3\unitlength}}
+    \put(10,21.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(55.79,21.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(101.58,21.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(28.32,16.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(68,16.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(119.89,16.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(6,10){\makebox(0,0)[r]{\(\tau_3\)}}
+    \put(28.32,9.35){\rule{12.11\unitlength}{1.3\unitlength}}
+    \put(46.63,9.35){\rule{9.06\unitlength}{1.3\unitlength}}
+    \put(68,9.35){\rule{2.95\unitlength}{1.3\unitlength}}
+    \put(77.16,9.35){\rule{6.01\unitlength}{1.3\unitlength}}
+    \put(119.89,9.35){\rule{6.01\unitlength}{1.3\unitlength}}
+    \put(10,12.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(116.84,12.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(83.26,7.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+  \end{picture}
+\end{center}
+{\small In all three schedules, \(\uparrow\) marks release,
+\(\downarrow\) marks completion, and bars show execution.
+The first jobs are released together at \(0\,\mathrm{ms}\).\par}
+
+\subsection{Execution time of \(\tau_1\) increased to 5 ms}
+
+The utilization is \(U=5/10+4/15+10/35\approx1.052381\) (\(105.24\%\)).
+The processor is overloaded. The first jobs of \(\tau_1\) and \(\tau_2\)
+finish at \(5\,\mathrm{ms}\) and \(9\,\mathrm{ms}\). The first job of \(\tau_3\) still needs
+\(3\,\mathrm{ms}\) at its \(35\,\mathrm{ms}\) deadline and finishes at \(56\,\mathrm{ms}\).
+
+\begin{center}
+  \small
+  \setlength{\unitlength}{0.0068\linewidth}
+  \begin{picture}(140,38)
+    \put(10,6){\line(1,0){116}}
+    \put(132,2){\makebox(0,0)[l]{ms}}
+    \put(10,6){\line(0,-1){1.5}}
+    \put(10,2){\makebox(0,0){0}}
+    \put(19.67,6){\line(0,-1){1.5}}
+    \put(19.67,2){\makebox(0,0){5}}
+    \put(29.33,6){\line(0,-1){1.5}}
+    \put(29.33,2){\makebox(0,0){10}}
+    \put(39,6){\line(0,-1){1.5}}
+    \put(39,2){\makebox(0,0){15}}
+    \put(48.67,6){\line(0,-1){1.5}}
+    \put(48.67,2){\makebox(0,0){20}}
+    \put(58.33,6){\line(0,-1){1.5}}
+    \put(58.33,2){\makebox(0,0){25}}
+    \put(68,6){\line(0,-1){1.5}}
+    \put(68,2){\makebox(0,0){30}}
+    \put(77.67,6){\line(0,-1){1.5}}
+    \put(77.67,2){\makebox(0,0){35}}
+    \put(87.33,6){\line(0,-1){1.5}}
+    \put(87.33,2){\makebox(0,0){40}}
+    \put(97,6){\line(0,-1){1.5}}
+    \put(97,2){\makebox(0,0){45}}
+    \put(106.67,6){\line(0,-1){1.5}}
+    \put(106.67,2){\makebox(0,0){50}}
+    \put(116.33,6){\line(0,-1){1.5}}
+    \put(116.33,2){\makebox(0,0){55}}
+    \put(126,6){\line(0,-1){1.5}}
+    \put(126,2){\makebox(0,0){60}}
+    \multiput(77.67,7)(0,2.6){10}{\line(0,1){1.2}}
+    \put(77.67,35){\makebox(0,0){First \(\tau_3\) deadline}}
+    \put(6,28){\makebox(0,0)[r]{\(\tau_1\)}}
+    \put(10,27.35){\rule{9.57\unitlength}{1.3\unitlength}}
+    \put(29.33,27.35){\rule{9.57\unitlength}{1.3\unitlength}}
+    \put(48.67,27.35){\rule{9.57\unitlength}{1.3\unitlength}}
+    \put(68,27.35){\rule{9.57\unitlength}{1.3\unitlength}}
+    \put(87.33,27.35){\rule{9.57\unitlength}{1.3\unitlength}}
+    \put(106.67,27.35){\rule{9.57\unitlength}{1.3\unitlength}}
+    \put(10,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(29.33,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(48.67,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(68,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(87.33,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(106.67,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(19.67,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(39,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(58.33,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(77.67,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(97,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(116.33,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(6,19){\makebox(0,0)[r]{\(\tau_2\)}}
+    \put(19.67,18.35){\rule{7.63\unitlength}{1.3\unitlength}}
+    \put(39,18.35){\rule{7.63\unitlength}{1.3\unitlength}}
+    \put(77.67,18.35){\rule{7.63\unitlength}{1.3\unitlength}}
+    \put(97,18.35){\rule{7.63\unitlength}{1.3\unitlength}}
+    \put(10,21.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(39,21.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(68,21.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(97,21.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(27.4,16.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(46.73,16.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(85.4,16.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(104.73,16.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(6,10){\makebox(0,0)[r]{\(\tau_3\)}}
+    \put(27.4,9.35){\rule{1.83\unitlength}{1.3\unitlength}}
+    \put(46.73,9.35){\rule{1.83\unitlength}{1.3\unitlength}}
+    \put(58.33,9.35){\rule{9.57\unitlength}{1.3\unitlength}}
+    \put(85.4,9.35){\rule{1.83\unitlength}{1.3\unitlength}}
+    \put(104.73,9.35){\rule{1.83\unitlength}{1.3\unitlength}}
+    \put(116.33,9.35){\rule{1.83\unitlength}{1.3\unitlength}}
+    \put(118.27,9.35){\rule{7.63\unitlength}{1.3\unitlength}}
+    \put(10,12.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(77.67,12.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(118.27,7.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+  \end{picture}
+\end{center}
+
+\subsection{Execution time of \(\tau_3\) increased to 17 ms}
+
+With \(C_1=2\,\mathrm{ms}\), the utilization is
+\(U=2/10+4/15+17/35\approx0.952381\) (\(95.24\%\)).
+The first jobs of \(\tau_1\) and \(\tau_2\) finish at \(2\,\mathrm{ms}\) and \(6\,\mathrm{ms}\).
+At its \(35\,\mathrm{ms}\) deadline, the first job of \(\tau_3\) still needs \(1\,\mathrm{ms}\).
+It resumes at \(36\,\mathrm{ms}\) and finishes at \(37\,\mathrm{ms}\), \(2\,\mathrm{ms}\) late.
+
+\begin{center}
+  \small
+  \setlength{\unitlength}{0.0068\linewidth}
+  \begin{picture}(140,38)
+    \put(10,6){\line(1,0){116}}
+    \put(132,2){\makebox(0,0)[l]{ms}}
+    \put(10,6){\line(0,-1){1.5}}
+    \put(10,2){\makebox(0,0){0}}
+    \put(24.5,6){\line(0,-1){1.5}}
+    \put(24.5,2){\makebox(0,0){5}}
+    \put(39,6){\line(0,-1){1.5}}
+    \put(39,2){\makebox(0,0){10}}
+    \put(53.5,6){\line(0,-1){1.5}}
+    \put(53.5,2){\makebox(0,0){15}}
+    \put(68,6){\line(0,-1){1.5}}
+    \put(68,2){\makebox(0,0){20}}
+    \put(82.5,6){\line(0,-1){1.5}}
+    \put(82.5,2){\makebox(0,0){25}}
+    \put(97,6){\line(0,-1){1.5}}
+    \put(97,2){\makebox(0,0){30}}
+    \put(111.5,6){\line(0,-1){1.5}}
+    \put(111.5,2){\makebox(0,0){35}}
+    \put(126,6){\line(0,-1){1.5}}
+    \put(126,2){\makebox(0,0){40}}
+    \multiput(111.5,7)(0,2.6){10}{\line(0,1){1.2}}
+    \put(111.5,35){\makebox(0,0){First \(\tau_3\) deadline}}
+    \put(6,28){\makebox(0,0)[r]{\(\tau_1\)}}
+    \put(10,27.35){\rule{5.7\unitlength}{1.3\unitlength}}
+    \put(39,27.35){\rule{5.7\unitlength}{1.3\unitlength}}
+    \put(68,27.35){\rule{5.7\unitlength}{1.3\unitlength}}
+    \put(97,27.35){\rule{5.7\unitlength}{1.3\unitlength}}
+    \put(10,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(39,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(68,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(97,30.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(15.8,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(44.8,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(73.8,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(102.8,25.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(6,19){\makebox(0,0)[r]{\(\tau_2\)}}
+    \put(15.8,18.35){\rule{11.5\unitlength}{1.3\unitlength}}
+    \put(53.5,18.35){\rule{11.5\unitlength}{1.3\unitlength}}
+    \put(102.8,18.35){\rule{11.5\unitlength}{1.3\unitlength}}
+    \put(10,21.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(53.5,21.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(97,21.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(27.4,16.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(65.1,16.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(114.4,16.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+    \put(6,10){\makebox(0,0)[r]{\(\tau_3\)}}
+    \put(27.4,9.35){\rule{11.5\unitlength}{1.3\unitlength}}
+    \put(44.8,9.35){\rule{8.6\unitlength}{1.3\unitlength}}
+    \put(65.1,9.35){\rule{2.8\unitlength}{1.3\unitlength}}
+    \put(73.8,9.35){\rule{23.1\unitlength}{1.3\unitlength}}
+    \put(114.4,9.35){\rule{2.8\unitlength}{1.3\unitlength}}
+    \put(117.3,9.35){\rule{8.6\unitlength}{1.3\unitlength}}
+    \put(10,12.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(111.5,12.55){\makebox(0,0){\(\scriptstyle\uparrow\)}}
+    \put(117.3,7.45){\makebox(0,0){\(\scriptstyle\downarrow\)}}
+  \end{picture}
+\end{center}
+
+\subsection{What the utilization test guarantees}
+
+Let \(B_n=n(2^{1/n}-1)\). For independent periodic tasks with \(D_i=T_i\),
+\(U\le B_n\) guarantees that RM meets every deadline. In the range
+\(B_n<U\le 1\), the utilization test is inconclusive. The task set with
+\(C_3=17\,\mathrm{ms}\) misses a deadline, while \(C_3=16\,\mathrm{ms}\) gives
+\(U\approx0.923810\) and response times of \(2\,\mathrm{ms}\), \(6\,\mathrm{ms}\), and \(30\,\mathrm{ms}\),
+which meet all deadlines. If \(U>1\), a single processor lacks the
+capacity to meet every deadline over the long run.
+
+\subsection{Demand with a 15 ms deadline for \(\tau_3\)}
+
+Set \(D_3=15\,\mathrm{ms}\) and use the original periods and execution times.
+The demand-bound function counts the execution required by jobs released
+and due within an interval of length \(t\), measured in milliseconds.
+\[
+  \mathrm{dbf}(t)
+    =2\left\lfloor\frac{t}{10}\right\rfloor
+     +4\left\lfloor\frac{t}{15}\right\rfloor
+     +10\left\lfloor\frac{t+20}{35}\right\rfloor,
+  \qquad t\ge 0.
+\]
+
+\begin{center}
+  \small
+  \setlength{\unitlength}{0.0068\linewidth}
+  \begin{picture}(140,78)
+    \put(14,8){\line(1,0){118}}
+    \put(14,8){\line(0,1){60}}
+    \put(14,75){\makebox(0,0)[l]{Processor time (ms)}}
+    \put(73,0){\makebox(0,0){Interval length \(t\) (ms)}}
+    \put(14,8){\line(2,1){117}}
+    \put(14,8){\line(0,-1){1}}
+    \put(14,4.4){\makebox(0,0){0}}
+    \put(32,8){\line(0,-1){1}}
+    \put(32,4.4){\makebox(0,0){10}}
+    \put(41,8){\line(0,-1){1}}
+    \put(41,4.4){\makebox(0,0){15}}
+    \put(50,8){\line(0,-1){1}}
+    \put(50,4.4){\makebox(0,0){20}}
+    \put(68,8){\line(0,-1){1}}
+    \put(68,4.4){\makebox(0,0){30}}
+    \put(86,8){\line(0,-1){1}}
+    \put(86,4.4){\makebox(0,0){40}}
+    \put(104,8){\line(0,-1){1}}
+    \put(104,4.4){\makebox(0,0){50}}
+    \put(122,8){\line(0,-1){1}}
+    \put(122,4.4){\makebox(0,0){60}}
+    \put(14,17){\line(-1,0){1}}
+    \put(11,17){\makebox(0,0)[r]{10}}
+    \put(14,26){\line(-1,0){1}}
+    \put(11,26){\makebox(0,0)[r]{20}}
+    \put(14,35){\line(-1,0){1}}
+    \put(11,35){\makebox(0,0)[r]{30}}
+    \put(14,44){\line(-1,0){1}}
+    \put(11,44){\makebox(0,0)[r]{40}}
+    \put(14,53){\line(-1,0){1}}
+    \put(11,53){\makebox(0,0)[r]{50}}
+    \put(14,62){\line(-1,0){1}}
+    \put(11,62){\makebox(0,0)[r]{60}}
+    \put(20,58){\line(1,0){8}}
+    \put(31,58){\makebox(0,0)[l]{Available time \(t\)}}
+    \thicklines
+    \put(20,65){\line(1,0){8}}
+    \put(31,65){\makebox(0,0)[l]{Processor demand}}
+    \put(14,8){\line(1,0){18}}
+    \put(32,8){\line(0,1){1.8}}
+    \put(32,9.8){\line(1,0){9}}
+    \put(41,9.8){\line(0,1){12.6}}
+    \put(41,22.4){\line(1,0){9}}
+    \put(50,22.4){\line(0,1){1.8}}
+    \put(50,24.2){\line(1,0){18}}
+    \put(68,24.2){\line(0,1){5.4}}
+    \put(68,29.6){\line(1,0){18}}
+    \put(86,29.6){\line(0,1){1.8}}
+    \put(86,31.4){\line(1,0){9}}
+    \put(95,31.4){\line(0,1){3.6}}
+    \put(95,35){\line(1,0){9}}
+    \put(104,35){\line(0,1){10.8}}
+    \put(104,45.8){\line(1,0){18}}
+    \put(122,45.8){\line(0,1){5.4}}
+    \put(122,51.2){\line(1,0){9}}
+    \put(41,22.4){\circle*{1.8}}
+    \thinlines
+    \put(50,43){\vector(-1,-2){9.6}}
+    \put(51,46){\makebox(0,0)[l]{16 ms due by 15 ms}}
+  \end{picture}
+\end{center}
+
+At \(t=15\,\mathrm{ms}\), one job of each task is due. They require
+\(2+4+10=16\,\mathrm{ms}\), while one processor provides \(15\,\mathrm{ms}\). Since
+\(\mathrm{dbf}(15)>15\), the task set is infeasible on a single
+preemptive processor.
+
+\subsection{Worst-case response times from FpsCalc}
+
+FpsCalc 2.02 gives the following response times for the original task set.
+They match the first completion times in the original synchronous schedule.
+
+\begin{center}
+\begin{tabular}{lrrl}
+  \hline
+  Task & Deadline (ms) & Response (ms) & Meets deadline \\
+  \hline
+  \(\tau_1\) & 10 &  2 & Yes \\
+  \(\tau_2\) & 15 &  6 & Yes \\
+  \(\tau_3\) & 35 & 24 & Yes \\
+  \hline
+\end{tabular}
+\end{center}
+
+During \(\tau_3\)'s \(24\,\mathrm{ms}\) response window, the ceiling terms count
+\(\lceil R_3/T_1\rceil=\lceil 24/10\rceil=3\) jobs of \(\tau_1\)
+(released at 0, 10, and \(20\,\mathrm{ms}\)) and
+\(\lceil R_3/T_2\rceil=\lceil 24/15\rceil=2\) jobs of \(\tau_2\)
+(released at 0 and \(15\,\mathrm{ms}\)). The respective interference is
+\(3\cdot2=6\,\mathrm{ms}\) and \(2\cdot4=8\,\mathrm{ms}\). Adding its own \(10\,\mathrm{ms}\) gives
+\(R_3=24\,\mathrm{ms}\).
+
+\section{Fixed-priority scheduling}
+
+\subsection{Deadline monotonic and rate monotonic}
+
+Deadline monotonic (DM) orders tasks by increasing deadline, giving
+\(\tau_1\succ\tau_2\succ\tau_3\succ\tau_4\) from highest to lowest priority.
+RM orders them by increasing period, giving
+\(\tau_2\succ\tau_3\succ\tau_1\succ\tau_4\).
+
+\begin{center}
+\begin{tabular}{lrrr}
+  \hline
+  Task & Deadline (ms) & DM response (ms) & RM response (ms) \\
+  \hline
+  \(\tau_1\) &  6 &  2 & \textbf{13} \\
+  \(\tau_2\) &  7 &  5 &  3 \\
+  \(\tau_3\) & 13 & 13 & 11 \\
+  \(\tau_4\) & 60 & 54 & 54 \\
+  \hline
+\end{tabular}
+\end{center}
+
+FpsCalc 2.02 shows that DM meets every deadline, with \(\tau_3\) finishing
+exactly at its \(13\,\mathrm{ms}\) deadline. Under RM, \(\tau_1\) misses its
+\(6\,\mathrm{ms}\) deadline by \(7\,\mathrm{ms}\).
+
+\subsection{Two alternative priority orders}
+
+\textbf{All deadlines met.}
+With \(\tau_2\succ\tau_1\succ\tau_3\succ\tau_4\), the response times
+in task order \((\tau_1,\tau_2,\tau_3,\tau_4)\) are \((5,3,13,54)\,\mathrm{ms}\).
+Each is at or below its deadline.
+
+\textbf{Deadline missed.}
+With \(\tau_2\succ\tau_1\succ\tau_4\succ\tau_3\) and all first jobs released
+at \(0\,\mathrm{ms}\), \(\tau_2\) runs from 0 to 3 and 7 to \(10\,\mathrm{ms}\), \(\tau_1\)
+from 3 to \(5\,\mathrm{ms}\), and \(\tau_4\) from 5 to 7 and 10 to \(12\,\mathrm{ms}\).
+At its \(13\,\mathrm{ms}\) deadline, \(\tau_3\) has received only \(1\,\mathrm{ms}\) of the
+\(5\,\mathrm{ms}\) it needs.
+
+\subsection{Three priority levels with FIFO ties}
+
+The levels from highest to lowest are \(\tau_1\), \(\{\tau_2,\tau_3\}\),
+and \(\tau_4\). A job can wait behind one job of the other task at its
+level. A later arrival at the same level joins the back of the FIFO queue.
+Higher-priority jobs can still preempt. For this task set,
+\[
+  R_i = C_i
+    + \sum_{j\in\mathrm{ep}(i)\setminus\{i\}} C_j
+    + \sum_{j\in\mathrm{hp}(i)} \left\lceil\frac{R_i}{T_j}\right\rceil C_j .
+\]
+FpsCalc's equal-priority sum already includes the current task's own \(C_i\).
+\begin{verbatim}
+R[i] = sigma(ep, C[j]) + sigma(hp, ceiling(R[i]/T[j]) * C[j]);
+\end{verbatim}
+
+FpsCalc gives \((2,10,10,54)\,\mathrm{ms}\) in task order.
+Task \(\tau_2\) misses its \(7\,\mathrm{ms}\) deadline by \(3\,\mathrm{ms}\), and \(\tau_3\)
+meets its \(13\,\mathrm{ms}\) deadline. Compared with DM, \(\tau_1\) stays at \(2\,\mathrm{ms}\)
+because it has the highest priority, and \(\tau_4\) stays at \(54\,\mathrm{ms}\)
+because the same three higher-priority tasks interfere.
+
+A busy interval at the middle priority contains only \(\tau_1\), \(\tau_2\),
+and \(\tau_3\). Its workload iteration is \(1\to10\to13\to13\,\mathrm{ms}\),
+so it lasts at most \(13\,\mathrm{ms}\). A second \(\tau_2\) job arrives at least
+\(7\,\mathrm{ms}\) after the interval begins and has a response of at most \(6\,\mathrm{ms}\).
+If both \(\tau_2\) jobs arrive before \(\tau_3\), the first \(\tau_2\) job
+can only be delayed by \(\tau_1\) and finishes within \(5\,\mathrm{ms}\) of release.
+Thus at most one \(\tau_2\) job is ahead of \(\tau_3\).
+A simultaneous release with the other middle-priority job first realizes
+the \(10\,\mathrm{ms}\) response for each of \(\tau_2\) and \(\tau_3\) in its own
+worst case.

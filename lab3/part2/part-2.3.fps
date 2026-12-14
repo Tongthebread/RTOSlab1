@@ -1,0 +1,21 @@
+! Part 2.3 - three priority levels with FIFO ties. All times are in ms.
+! FpsCalc uses smaller numbers for higher priorities.
+
+system DeadlineMonotonicFIFO {
+  declarations {
+    tasks tau1, tau2, tau3, tau4;
+    indexed C, T, D, R, Slack;
+    priority P;
+  }
+  initialise {
+    C[tau1] = 2; T[tau1] = 20; D[tau1] = 6; P[tau1] = 1;
+    C[tau2] = 3; T[tau2] = 7; D[tau2] = 7; P[tau2] = 2;
+    C[tau3] = 5; T[tau3] = 14; D[tau3] = 13; P[tau3] = 2;
+    C[tau4] = 4; T[tau4] = 100; D[tau4] = 60; P[tau4] = 3;
+  }
+  formulas {
+    ! One job per equal-priority task, including this job through ep.
+    R[i] = sigma(ep, C[j]) + sigma(hp, ceiling(R[i]/T[j]) * C[j]);
+    Slack[i] = D[i] - R[i];
+  }
+}
